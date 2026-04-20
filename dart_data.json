@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "dartflag": 0,
+    "yawoffset": 4,
+    "pitchoffset": -3
+  },
+  {
+    "id": 2,
+    "dartflag": 0,
+    "yawoffset": 20,
+    "pitchoffset": 0
+  },
+  {
+    "id": 3,
+    "dartflag": 0,
+    "yawoffset": 0,
+    "pitchoffset": -4
+  },
+  {
+    "id": 4,
+    "dartflag": 0,
+    "yawoffset": -8,
+    "pitchoffset": -3
+  },
+  {
+    "id": 5,
+    "dartflag": 0,
+    "yawoffset": -30,
+    "pitchoffset": -5
+  },
+  {
+    "id": 6,
+    "dartflag": 0,
+    "yawoffset": -65,
+    "pitchoffset": -3
+  },
+  {
+    "id": 7,
+    "dartflag": 0,
+    "yawoffset": -35,
+    "pitchoffset": -4
+  },
+  {
+    "id": 8,
+    "dartflag": 0,
+    "yawoffset": -45,
+    "pitchoffset": -3
+  }
+]

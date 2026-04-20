@@ -1,0 +1,2 @@
+Invoking command in '/home/twk/桌面/dv LAB /build/dart_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/twk/桌面/dv LAB /dart_msgs -DCMAKE_INSTALL_PREFIX=/home/twk/桌面/dv LAB /install/dart_msgs
+Invoked command in '/home/twk/桌面/dv LAB /build/dart_msgs' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/twk/桌面/dv LAB /dart_msgs -DCMAKE_INSTALL_PREFIX=/home/twk/桌面/dv LAB /install/dart_msgs

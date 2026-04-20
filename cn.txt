@@ -1,0 +1,71 @@
+仓库结构
+桌面控制应用：PyQt5 UI + ROS2 节点 + 串口协议 + 海康相机流水线。
+
+运行时入口为 main.py；主 UI 类为 dart_main_window.py 中的 DartMainWindow。
+
+dart_msgs/ 是一个独立的 ROS2 接口包（msg/DartConfig.msg）。
+
+build/、install/、log/ 为 colcon 生成的构建产物，请勿手动编辑。
+
+没有正式的 lint/类型检查/测试配置；验证基于脚本。
+
+环境与启动
+从仓库根目录运行；代码使用相对路径（param.txt、dart_data.json、system_config.json、./lib、video/）。
+
+在运行 ROS 脚本前，先 source ROS2 Jazzy：source /opt/ros/jazzy/setup.bash。
+
+本地需要海康 MVS SDK：lib/MvCameraControl_class.py 在导入时会加载 "$MVCAM_COMMON_RUNENV/64/libMvCameraControl.so"。
+
+确保 MVCAM_COMMON_RUNENV（通常为 /opt/MVS/lib）已导出，并将 MVS 库路径添加到 LD_LIBRARY_PATH。
+
+启动应用：python3 main.py。
+
+运行时可调参数位于 system_config.json（UI 尺寸/字体、串口波特率、视觉相机/阈值/海康参数、二维码相机/超时、录像 FPS）；load_config() 会在文件缺失时自动创建默认值。
+
+常用验证命令
+python3 qrcode.py（独立二维码流程；仅接受恰好包含 4 支飞镖的配置）。
+
+python3 test.py（相机采集循环）。
+
+python3 hik_camera.py（SDK 级相机检查）。
+
+python3 -c "from serial_thread import build_dart_message, build_vision_message; print(build_dart_message(1,1,0,0,0).hex()); print(build_vision_message(0,0,1).hex())"（串口帧合法性检查）。
+
+如果编辑 dart_msgs/msg/DartConfig.msg：colcon build --packages-select dart_msgs。
+
+架构热点
+main.py：轻量启动器（加载配置、创建 QApplication、启动主窗口）。
+
+dart_main_window.py：UI 接线、串口/视觉生命周期、二维码导入/应用、ROS UI 订阅。
+
+ros_runtime.py：进程级 ROS 运行时（MultiThreadedExecutor），由所有线程共享。
+
+serial_thread.py：串口组帧（0xAA len cmd payload crc8）、ROS SerialNode、视觉队列及发送路径。
+
+vision_worker.py：VisionNode 海康相机采集循环、LAB 检测、发布 /vision/position、处理录像输出到 video/。
+
+serial_manager.py：通过 /tmp/serial_port.lock 实现文件锁仲裁（飞镖发送具有优先权）。
+
+system_config.py：默认配置 + 针对 system_config.json 的深度合并加载器。
+
+非显而易见的约束
+保持 ROS 生命周期集中在 ros_runtime 中；避免在工作代码中创建单独的 init/shutdown 栈。
+
+ros_runtime.remove_node(node, destroy=True) 已实现，并被工作线程/主线程的关闭路径使用。
+
+视觉发送路径每次发送时都会读取 param.txt，并将其值添加到 pos_x；该文件必须包含可解析的浮点数。
+
+协议细节：
+
+飞镖 cmd=0x98：struct.pack('<BBBff', order, dart_id, dartflag, yawoffset, pitchoffset)
+
+视觉 cmd=0x99：struct.pack('<ff?', pos_x, pos_y, bool(flag))
+
+CRC8 初始值为 0xff，并使用 serial_thread.py 中的 CRC08_Table。
+
+视觉算法假设是故意的：cv2.flip(frame, -1) -> 高斯模糊 -> LAB 阈值（默认 [23,0,121] .. [255,88,255]，可在 system_config.json 中配置）。
+
+需要保留的 UI 约定
+面向中文触摸屏的 UI（使用 "微软雅黑"、大尺寸 QMessageBox、固定尺寸控件）是刻意设计的。
+
+跨线程的 UI 更新应保持在 Qt 信号上（status_signal、recv_signal、frame_ready、record_status、recording_state_changed），不应在工作线程中直接修改控件。

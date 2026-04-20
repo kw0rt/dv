@@ -1,0 +1,28 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from dart_msgs/msg/DartConfig.msg
+// generated code does not contain a copyright notice
+
+
+module dart_msgs {
+  module msg {
+    @verbatim (language="comment", text=
+      "单个飞镖配置")
+    struct DartConfig {
+      @verbatim (language="comment", text=
+        "上场顺序 1-4")
+      int32 order;
+
+      @verbatim (language="comment", text=
+        "飞镖编号")
+      int32 id;
+
+      @verbatim (language="comment", text=
+        "0=无控镖 1=有控镖")
+      int32 dartflag;
+
+      float yawoffset;
+
+      float pitchoffset;
+    };
+  };
+};

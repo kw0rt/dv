@@ -1,0 +1,37 @@
+[0.008s] Invoking command in '/home/twk/桌面/dv LAB /build/dart_msgs': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/twk/桌面/dv LAB /dart_msgs -DCMAKE_INSTALL_PREFIX=/home/twk/桌面/dv LAB /install/dart_msgs
+[0.115s] -- The C compiler identification is GNU 13.3.0
+[0.253s] -- The CXX compiler identification is GNU 13.3.0
+[0.286s] -- Detecting C compiler ABI info
+[0.441s] -- Detecting C compiler ABI info - done
+[0.461s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.463s] -- Detecting C compile features
+[0.464s] -- Detecting C compile features - done
+[0.483s] -- Detecting CXX compiler ABI info
+[0.657s] -- Detecting CXX compiler ABI info - done
+[0.675s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.675s] -- Detecting CXX compile features
+[0.676s] -- Detecting CXX compile features - done
+[0.691s] -- Found ament_cmake: 2.5.5 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.952s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.046s] -- Found rosidl_default_generators: 1.6.0 (/opt/ros/jazzy/share/rosidl_default_generators/cmake)
+[1.049s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.078s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.103s] -- Found rosidl_adapter: 4.6.7 (/opt/ros/jazzy/share/rosidl_adapter/cmake)
+[1.300s] [31mCMake Error at /opt/ros/jazzy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:234 (list):
+[1.300s]   list index: 1 out of range (-1, 0)
+[1.300s] Call Stack (most recent call first):
+[1.300s]   CMakeLists.txt:7 (rosidl_generate_interfaces)
+[1.300s] 
+[1.300s] [0m
+[1.505s] [31mCMake Error at /opt/ros/jazzy/share/rosidl_generator_type_description/cmake/rosidl_generator_type_description_generate_interfaces.cmake:68 (message):
+[1.506s]   Target dependency '/dv LAB
+[1.506s]   /build/dart_msgs/rosidl_adapter/dart_msgs/msg/DartConfig.idl' does not
+[1.506s]   exist
+[1.506s] Call Stack (most recent call first):
+[1.506s]   /opt/ros/jazzy/share/ament_cmake_core/cmake/core/ament_execute_extensions.cmake:48 (include)
+[1.506s]   /opt/ros/jazzy/share/rosidl_cmake/cmake/rosidl_generate_interfaces.cmake:280 (ament_execute_extensions)
+[1.506s]   CMakeLists.txt:7 (rosidl_generate_interfaces)
+[1.507s] 
+[1.507s] [0m
+[1.507s] -- Configuring incomplete, errors occurred!
+[1.532s] Invoked command in '/home/twk/桌面/dv LAB /build/dart_msgs' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/twk/桌面/dv LAB /dart_msgs -DCMAKE_INSTALL_PREFIX=/home/twk/桌面/dv LAB /install/dart_msgs

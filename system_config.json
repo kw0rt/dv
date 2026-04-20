@@ -1,0 +1,58 @@
+{
+  "ui": {
+    "window": {
+      "title": "飞镖信息管理与STM32通信系统",
+      "size": [
+        900,
+        500
+      ],
+      "font_family": "微软雅黑",
+      "font_size": 2
+    },
+    "preview": {
+      "size": [
+        500,
+        150
+      ]
+    },
+    "message_box": {
+      "width": 400,
+      "height": 200,
+      "label_min_height": 100,
+      "font_size": 16,
+      "button_font_size": 14,
+      "button_min_width": 120,
+      "button_min_height": 50,
+      "button_padding": 10
+    }
+  },
+  "serial": {
+    "baudrate": 115200
+  },
+  "vision": {
+    "camera_id": 0,
+    "zoom_factor": 1.0,
+    "record_fps": 20.0,
+    "hik": {
+      "exposure_time": 16000,
+      "gain": 13.0,
+      "pixel_format": 35127316
+    },
+    "lab_threshold": {
+      "lower": [
+        23,
+        0,
+        121
+      ],
+      "upper": [
+        255,
+        88,
+        255
+      ]
+    }
+  },
+  "qrcode": {
+    "camera_id": 0,
+    "timeout": 20
+  }
+}
